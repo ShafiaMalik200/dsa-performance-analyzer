@@ -1,0 +1,500 @@
+{
+  "generatedAt": "2026-12-11T10:14:14.748074544Z",
+  "environment": {
+    "javaVersion": "21.0.13.1",
+    "javaVendor": "Ubuntu",
+    "os": "Linux amd64",
+    "availableProcessors": 1,
+    "maxHeapBytes": 1011613696
+  },
+  "dataset": {
+    "rows": 100001,
+    "columns": 8,
+    "columnNames": [
+      "InvoiceNo",
+      "StockCode",
+      "Description",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ],
+    "minQuantity": -74215,
+    "maxQuantity": 74215,
+    "negativeCount": 2079,
+    "zeroCount": 0,
+    "positiveCount": 97922,
+    "distinctQuantities": 299,
+    "duplicateRecords": 99702,
+    "mostFrequentQuantity": 1,
+    "mostFrequentCount": 31540,
+    "fileSizeBytes": 8399489
+  },
+  "timing": {
+    "readNanos": 465440042,
+    "analysisNanos": 29028921,
+    "totalWallNanos": 34926669052,
+    "heapUsedAfterLoadBytes": 17873128,
+    "heapUsedAtEndBytes": 23760912
+  },
+  "algorithms": [
+    {
+      "name": "Bubble Sort",
+      "status": "COMPLETED",
+      "statusDetail": "",
+      "runs": 1,
+      "sortRunsNanos": [18017032941],
+      "avgSortNanos": 18017032941,
+      "minSortNanos": 18017032941,
+      "copyNanos": 133231,
+      "writeNanos": 113125602,
+      "stageWallNanos": 18584280045,
+      "sortedByQuantity": true,
+      "permutationOk": true,
+      "stableObserved": true,
+      "fileVerified": true,
+      "outputFile": "output/sorted_bubble_sort.csv",
+      "complexity": {
+        "best": "O(n)",
+        "average": "O(n^2)",
+        "worst": "O(n^2)",
+        "space": "O(1)",
+        "stable": true,
+        "inPlace": true
+      }
+    },
+    {
+      "name": "Selection Sort",
+      "status": "COMPLETED",
+      "statusDetail": "",
+      "runs": 1,
+      "sortRunsNanos": [7623217201],
+      "avgSortNanos": 7623217201,
+      "minSortNanos": 7623217201,
+      "copyNanos": 90730,
+      "writeNanos": 48615277,
+      "stageWallNanos": 7911679363,
+      "sortedByQuantity": true,
+      "permutationOk": true,
+      "stableObserved": false,
+      "fileVerified": true,
+      "outputFile": "output/sorted_selection_sort.csv",
+      "complexity": {
+        "best": "O(n^2)",
+        "average": "O(n^2)",
+        "worst": "O(n^2)",
+        "space": "O(1)",
+        "stable": false,
+        "inPlace": true
+      }
+    },
+    {
+      "name": "Insertion Sort",
+      "status": "COMPLETED",
+      "statusDetail": "",
+      "runs": 1,
+      "sortRunsNanos": [3027605327],
+      "avgSortNanos": 3027605327,
+      "minSortNanos": 3027605327,
+      "copyNanos": 90122,
+      "writeNanos": 61677720,
+      "stageWallNanos": 3441892841,
+      "sortedByQuantity": true,
+      "permutationOk": true,
+      "stableObserved": true,
+      "fileVerified": true,
+      "outputFile": "output/sorted_insertion_sort.csv",
+      "complexity": {
+        "best": "O(n)",
+        "average": "O(n^2)",
+        "worst": "O(n^2)",
+        "space": "O(1)",
+        "stable": true,
+        "inPlace": true
+      }
+    },
+    {
+      "name": "Merge Sort",
+      "status": "COMPLETED",
+      "statusDetail": "",
+      "runs": 5,
+      "sortRunsNanos": [14278874, 7099405, 7235636, 7513428, 7789895],
+      "avgSortNanos": 8783447,
+      "minSortNanos": 7099405,
+      "copyNanos": 42072,
+      "writeNanos": 20475303,
+      "stageWallNanos": 355965907,
+      "sortedByQuantity": true,
+      "permutationOk": true,
+      "stableObserved": true,
+      "fileVerified": true,
+      "outputFile": "output/sorted_merge_sort.csv",
+      "complexity": {
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n log n)",
+        "space": "O(n)",
+        "stable": true,
+        "inPlace": false
+      }
+    },
+    {
+      "name": "Quick Sort",
+      "status": "COMPLETED",
+      "statusDetail": "",
+      "runs": 5,
+      "sortRunsNanos": [13913012, 2178552, 2041210, 2940847, 2379743],
+      "avgSortNanos": 4690672,
+      "minSortNanos": 2041210,
+      "copyNanos": 44661,
+      "writeNanos": 30043904,
+      "stageWallNanos": 403929355,
+      "sortedByQuantity": true,
+      "permutationOk": true,
+      "stableObserved": false,
+      "fileVerified": true,
+      "outputFile": "output/sorted_quick_sort.csv",
+      "complexity": {
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n^2)",
+        "space": "O(log n)",
+        "stable": false,
+        "inPlace": true
+      }
+    },
+    {
+      "name": "Heap Sort",
+      "status": "COMPLETED",
+      "statusDetail": "",
+      "runs": 5,
+      "sortRunsNanos": [17589417, 21572334, 8136455, 8675787, 8425436],
+      "avgSortNanos": 12879885,
+      "minSortNanos": 8136455,
+      "copyNanos": 51395,
+      "writeNanos": 26002627,
+      "stageWallNanos": 435560783,
+      "sortedByQuantity": true,
+      "permutationOk": true,
+      "stableObserved": false,
+      "fileVerified": true,
+      "outputFile": "output/sorted_heap_sort.csv",
+      "complexity": {
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n log n)",
+        "space": "O(1)",
+        "stable": false,
+        "inPlace": true
+      }
+    }
+  ],
+  "allQuantitySequencesIdentical": true,
+  "stableSortsIdentical": true,
+  "scaling": [
+    {
+      "algorithm": "Bubble Sort",
+      "points": [
+        {
+          "n": 5000,
+          "nanos": 16184231
+        },
+        {
+          "n": 10000,
+          "nanos": 63198798
+        },
+        {
+          "n": 20000,
+          "nanos": 268139060
+        },
+        {
+          "n": 40000,
+          "nanos": 1465594736
+        },
+        {
+          "n": 100001,
+          "nanos": 18017032941
+        }
+      ],
+      "fittedExponent": 2.337347,
+      "interpretation": "growth is quadratic - consistent with O(n^2)"
+    },
+    {
+      "algorithm": "Selection Sort",
+      "points": [
+        {
+          "n": 5000,
+          "nanos": 5400089
+        },
+        {
+          "n": 10000,
+          "nanos": 52003969
+        },
+        {
+          "n": 20000,
+          "nanos": 85543889
+        },
+        {
+          "n": 40000,
+          "nanos": 382534792
+        },
+        {
+          "n": 100001,
+          "nanos": 7623217201
+        }
+      ],
+      "fittedExponent": 2.254688,
+      "interpretation": "growth is quadratic - consistent with O(n^2)"
+    },
+    {
+      "algorithm": "Insertion Sort",
+      "points": [
+        {
+          "n": 5000,
+          "nanos": 3897603
+        },
+        {
+          "n": 10000,
+          "nanos": 20626008
+        },
+        {
+          "n": 20000,
+          "nanos": 83172484
+        },
+        {
+          "n": 40000,
+          "nanos": 334858434
+        },
+        {
+          "n": 100001,
+          "nanos": 3027605327
+        }
+      ],
+      "fittedExponent": 2.184905,
+      "interpretation": "growth is quadratic - consistent with O(n^2)"
+    },
+    {
+      "algorithm": "Merge Sort",
+      "points": [
+        {
+          "n": 5000,
+          "nanos": 367528
+        },
+        {
+          "n": 10000,
+          "nanos": 612688
+        },
+        {
+          "n": 20000,
+          "nanos": 1233440
+        },
+        {
+          "n": 40000,
+          "nanos": 2371105
+        },
+        {
+          "n": 100001,
+          "nanos": 7099405
+        }
+      ],
+      "fittedExponent": 0.990526,
+      "interpretation": "growth is close to linear-logarithmic - consistent with O(n log n)"
+    },
+    {
+      "algorithm": "Quick Sort",
+      "points": [
+        {
+          "n": 5000,
+          "nanos": 64290
+        },
+        {
+          "n": 10000,
+          "nanos": 176198
+        },
+        {
+          "n": 20000,
+          "nanos": 370800
+        },
+        {
+          "n": 40000,
+          "nanos": 787338
+        },
+        {
+          "n": 100001,
+          "nanos": 2041210
+        }
+      ],
+      "fittedExponent": 1.137386,
+      "interpretation": "growth is close to linear-logarithmic - consistent with O(n log n)"
+    },
+    {
+      "algorithm": "Heap Sort",
+      "points": [
+        {
+          "n": 5000,
+          "nanos": 311288
+        },
+        {
+          "n": 10000,
+          "nanos": 620453
+        },
+        {
+          "n": 20000,
+          "nanos": 1251126
+        },
+        {
+          "n": 40000,
+          "nanos": 2618786
+        },
+        {
+          "n": 100001,
+          "nanos": 8136455
+        }
+      ],
+      "fittedExponent": 1.083058,
+      "interpretation": "growth is close to linear-logarithmic - consistent with O(n log n)"
+    }
+  ],
+  "search": {
+    "binarySearchRanOn": "Merge Sort",
+    "bstBuildNanos": 14100501,
+    "bstRecords": 100001,
+    "bstDistinctKeys": 299,
+    "bstHeight": 21,
+    "inOrderStrictlyIncreasing": true,
+    "crossCheckKeys": 299,
+    "crossCheckPassed": true,
+    "repetitions": 200000,
+    "queries": [
+      {
+        "query": "most frequent Quantity",
+        "key": 1,
+        "found": true,
+        "matchCount": 31540,
+        "firstPosition": 2079,
+        "lastPosition": 33618,
+        "binaryComparisons": 2,
+        "binaryRangeComparisons": 32,
+        "binaryColdNanos": 1884,
+        "binaryAvgNanos": 23.188590,
+        "bstComparisons": 3,
+        "bstColdNanos": 61,
+        "bstAvgNanos": 31.411970,
+        "firstRecord": "536381,71270,PHOTO CLIP LINE,1,12/1/2010 9:41,1.25,15311.0,United Kingdom"
+      },
+      {
+        "query": "minimum Quantity",
+        "key": -74215,
+        "found": true,
+        "matchCount": 1,
+        "firstPosition": 0,
+        "lastPosition": 0,
+        "binaryComparisons": 16,
+        "binaryRangeComparisons": 34,
+        "binaryColdNanos": 1937,
+        "binaryAvgNanos": 45.959075,
+        "bstComparisons": 8,
+        "bstColdNanos": 545,
+        "bstAvgNanos": 7.057365,
+        "firstRecord": "C541433,23166,MEDIUM CERAMIC TOP STORAGE JAR,-74215,1/18/2011 10:17,1.04,12346.0,United Kingdom"
+      },
+      {
+        "query": "maximum Quantity",
+        "key": 74215,
+        "found": true,
+        "matchCount": 1,
+        "firstPosition": 100000,
+        "lastPosition": 100000,
+        "binaryComparisons": 17,
+        "binaryRangeComparisons": 18,
+        "binaryColdNanos": 1616,
+        "binaryAvgNanos": 70.925655,
+        "bstComparisons": 13,
+        "bstColdNanos": 1639,
+        "bstAvgNanos": 36.551410,
+        "firstRecord": "541431,23166,MEDIUM CERAMIC TOP STORAGE JAR,74215,1/18/2011 10:01,1.04,12346.0,United Kingdom"
+      },
+      {
+        "query": "negative Quantity (-1 or min)",
+        "key": -1,
+        "found": true,
+        "matchCount": 859,
+        "firstPosition": 1220,
+        "lastPosition": 2078,
+        "binaryComparisons": 6,
+        "binaryRangeComparisons": 33,
+        "binaryColdNanos": 4004,
+        "binaryAvgNanos": 6.074400,
+        "bstComparisons": 4,
+        "bstColdNanos": 167,
+        "bstAvgNanos": 3.530810,
+        "firstRecord": "C536379,D,Discount,-1,12/1/2010 9:41,27.5,14527.0,United Kingdom"
+      },
+      {
+        "query": "middle element of sorted array",
+        "key": 3,
+        "found": true,
+        "matchCount": 7161,
+        "firstPosition": 49114,
+        "lastPosition": 56274,
+        "binaryComparisons": 1,
+        "binaryRangeComparisons": 33,
+        "binaryColdNanos": 2723,
+        "binaryAvgNanos": 0.645920,
+        "bstComparisons": 3,
+        "bstColdNanos": 165,
+        "bstAvgNanos": 2.568300,
+        "firstRecord": "536367,22623,BOX OF VINTAGE JIGSAW BLOCKS ,3,12/1/2010 8:34,4.95,13047.0,United Kingdom"
+      },
+      {
+        "query": "absent, inside range (0)",
+        "key": 0,
+        "found": false,
+        "matchCount": 0,
+        "firstPosition": -1,
+        "lastPosition": -1,
+        "binaryComparisons": 16,
+        "binaryRangeComparisons": 0,
+        "binaryColdNanos": 1050,
+        "binaryAvgNanos": 53.835630,
+        "bstComparisons": 4,
+        "bstColdNanos": 95,
+        "bstAvgNanos": 17.835125,
+        "firstRecord": null
+      },
+      {
+        "query": "absent, above max",
+        "key": 74216,
+        "found": false,
+        "matchCount": 0,
+        "firstPosition": -1,
+        "lastPosition": -1,
+        "binaryComparisons": 17,
+        "binaryRangeComparisons": 0,
+        "binaryColdNanos": 1115,
+        "binaryAvgNanos": 35.314750,
+        "bstComparisons": 13,
+        "bstColdNanos": 720,
+        "bstAvgNanos": 16.667295,
+        "firstRecord": null
+      },
+      {
+        "query": "absent, below min",
+        "key": -74216,
+        "found": false,
+        "matchCount": 0,
+        "firstPosition": -1,
+        "lastPosition": -1,
+        "binaryComparisons": 16,
+        "binaryRangeComparisons": 0,
+        "binaryColdNanos": 807,
+        "binaryAvgNanos": 20.918180,
+        "bstComparisons": 8,
+        "bstColdNanos": 456,
+        "bstAvgNanos": 9.329665,
+        "firstRecord": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+algorithm,status,runs,avg_sort_ns,min_sort_ns,avg_sort_ms,write_ns,copy_ns,stage_total_ns,sorted,permutation_ok,stable_observed,file_verified,best,average,worst,space,output_file
+Bubble Sort,COMPLETED,1,18017032941,18017032941,18017.033,113125602,133231,18584280045,true,true,true,true,O(n),O(n^2),O(n^2),O(1),"output/sorted_bubble_sort.csv"
+Selection Sort,COMPLETED,1,7623217201,7623217201,7623.217,48615277,90730,7911679363,true,true,false,true,O(n^2),O(n^2),O(n^2),O(1),"output/sorted_selection_sort.csv"
+Insertion Sort,COMPLETED,1,3027605327,3027605327,3027.605,61677720,90122,3441892841,true,true,true,true,O(n),O(n^2),O(n^2),O(1),"output/sorted_insertion_sort.csv"
+Merge Sort,COMPLETED,5,8783447,7099405,8.783,20475303,42072,355965907,true,true,true,true,O(n log n),O(n log n),O(n log n),O(n),"output/sorted_merge_sort.csv"
+Quick Sort,COMPLETED,5,4690672,2041210,4.691,30043904,44661,403929355,true,true,false,true,O(n log n),O(n log n),O(n^2),O(log n),"output/sorted_quick_sort.csv"
+Heap Sort,COMPLETED,5,12879885,8136455,12.880,26002627,51395,435560783,true,true,false,true,O(n log n),O(n log n),O(n log n),O(1),"output/sorted_heap_sort.csv"

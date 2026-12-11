@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "DSA Analyzer - full run",
+      "request": "launch",
+      "mainClass": "com.dsa.analyzer.cli.Main",
+      "vmArgs": "-Xmx1g"
+    },
+    {
+      "type": "java",
+      "name": "DSA Analyzer - fast algorithms only",
+      "request": "launch",
+      "mainClass": "com.dsa.analyzer.cli.Main",
+      "args": "--algorithms merge,quick,heap",
+      "vmArgs": "-Xmx1g"
+    },
+    {
+      "type": "java",
+      "name": "DSA Analyzer - self tests",
+      "request": "launch",
+      "mainClass": "com.dsa.analyzer.SelfTests"
+    }
+  ]
+}

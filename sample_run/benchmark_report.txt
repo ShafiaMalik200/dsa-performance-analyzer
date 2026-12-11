@@ -1,0 +1,84 @@
+======================================================================================================================
+DSA PERFORMANCE ANALYZER - BACKEND BENCHMARK REPORT
+======================================================================================================================
+Generated : 2026-12-11T10:14:14.748074544Z
+Java      : 21.0.13.1 (Ubuntu)
+Machine   : Linux amd64, 1 CPU(s), max heap 964.8 MB
+Input     : data/online_retail_100001.csv (8.0 MB)
+
+1. DATASET ANALYSIS
+   Data records (header excluded) : 100,001
+   Columns                        : 8 [InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country]
+   Quantity (sort/search key)     : min -74215, max 74215 | negative 2,079, zero 0, positive 97,922
+   Duplicates                     : 299 distinct values; 99,702 records repeat an existing Quantity; most frequent = 1 (31,540 records)
+
+2. TIME BREAKDOWN (reading, sorting and writing are measured separately, System.nanoTime())
+   File read + parse : 465.440 ms
+   Dataset analysis  : 29.029 ms
+   Sorting, sum of average sort times  : 28.694 s
+   Writing sorted CSV files, sum       : 299.940 ms
+   TOTAL wall-clock processing time of the run : 34.927 s  (includes copies, verification, search, scaling tests, GC)
+   Heap in use: 17.0 MB after loading, 22.7 MB at end (approximate)
+
+3. SORTING RESULTS (Quantity ascending)
+   Algorithm       Status     Runs       Avg sort       Min sort    Write CSV    Stage total Sorted Perm.  Stable  File  
+   Bubble Sort     COMPLETED     1       18.017 s       18.017 s   113.126 ms       18.584 s YES    YES    YES     YES   
+   Selection Sort  COMPLETED     1        7.623 s        7.623 s    48.615 ms        7.912 s YES    YES    NO      YES   
+   Insertion Sort  COMPLETED     1        3.028 s        3.028 s    61.678 ms        3.442 s YES    YES    YES     YES   
+   Merge Sort      COMPLETED     5       8.783 ms       7.099 ms    20.475 ms     355.966 ms YES    YES    YES     YES   
+   Quick Sort      COMPLETED     5       4.691 ms       2.041 ms    30.044 ms     403.929 ms YES    YES    NO      YES   
+   Heap Sort       COMPLETED     5      12.880 ms       8.136 ms    26.003 ms     435.561 ms YES    YES    NO      YES   
+   Sorted = Quantity non-decreasing | Perm. = exactly the original records, none lost/duplicated/changed
+   Stable = equal-Quantity records kept original order (observed) | File = CSV re-read from disk and checked
+   Quantity sequences identical across all completed algorithms : YES
+   Stable algorithms produce the identical full record order    : YES
+
+   Speed relative to the fastest completed algorithm (by average sort time):
+   1. Quick Sort            4.691 ms   x1.0
+   2. Merge Sort            8.783 ms   x1.9
+   3. Heap Sort            12.880 ms   x2.7
+   4. Insertion Sort         3.028 s   x645.5
+   5. Selection Sort         7.623 s   x1,625.2
+   6. Bubble Sort           18.017 s   x3,841.0
+
+4. COMPLEXITY COMPARISON
+   Algorithm       Best        Average     Worst       Space     Stable  In-place  Measured exponent
+   Bubble Sort     O(n)        O(n^2)      O(n^2)      O(1)      YES     YES       2.34            
+   Selection Sort  O(n^2)      O(n^2)      O(n^2)      O(1)      NO      YES       2.25            
+   Insertion Sort  O(n)        O(n^2)      O(n^2)      O(1)      YES     YES       2.18            
+   Merge Sort      O(n log n)  O(n log n)  O(n log n)  O(n)      YES     NO        0.99            
+   Quick Sort      O(n log n)  O(n log n)  O(n^2)      O(log n)  NO      YES       1.14            
+   Heap Sort       O(n log n)  O(n log n)  O(n log n)  O(1)      NO      YES       1.08            
+
+   Empirical growth (best-of-run sort time in ms by input size; exponent k from time ~ n^k):
+   Bubble Sort     n=5,000: 16.184 ms   n=10,000: 63.199 ms   n=20,000: 268.139 ms   n=40,000: 1465.595 ms   n=100,001: 18017.033 ms   
+                   fitted k = 2.34 -> growth is quadratic - consistent with O(n^2)
+   Selection Sort  n=5,000: 5.400 ms   n=10,000: 52.004 ms   n=20,000: 85.544 ms   n=40,000: 382.535 ms   n=100,001: 7623.217 ms   
+                   fitted k = 2.25 -> growth is quadratic - consistent with O(n^2)
+   Insertion Sort  n=5,000: 3.898 ms   n=10,000: 20.626 ms   n=20,000: 83.172 ms   n=40,000: 334.858 ms   n=100,001: 3027.605 ms   
+                   fitted k = 2.18 -> growth is quadratic - consistent with O(n^2)
+   Merge Sort      n=5,000: 0.368 ms   n=10,000: 0.613 ms   n=20,000: 1.233 ms   n=40,000: 2.371 ms   n=100,001: 7.099 ms   
+                   fitted k = 0.99 -> growth is close to linear-logarithmic - consistent with O(n log n)
+   Quick Sort      n=5,000: 0.064 ms   n=10,000: 0.176 ms   n=20,000: 0.371 ms   n=40,000: 0.787 ms   n=100,001: 2.041 ms   
+                   fitted k = 1.14 -> growth is close to linear-logarithmic - consistent with O(n log n)
+   Heap Sort       n=5,000: 0.311 ms   n=10,000: 0.620 ms   n=20,000: 1.251 ms   n=40,000: 2.619 ms   n=100,001: 8.136 ms   
+                   fitted k = 1.08 -> growth is close to linear-logarithmic - consistent with O(n log n)
+   (O(n log n) shows k slightly above 1; O(n^2) shows k near 2. Small sizes are noisy.)
+
+5. SEARCH RESULTS
+   Binary Search runs on the output of Merge Sort.
+   BST: built from the ORIGINAL order in 14.101 ms | 100,001 records | 299 distinct keys (one node per key) | height 21
+   Correctness: in-order keys strictly increasing: YES | BST vs Binary Search agree on all 299 keys (counts + first/last positions): YES
+   'cold' = one single timed call; 'avg' = mean over 200,000 repeated calls.
+   Query                                Key Found  Matches | Binary: cmp     +rng    cold ns      avg ns | BST: cmp                cold ns      avg ns
+   most frequent Quantity                 1 YES      31540 | 2                 32       1884        23.2 | 3                            61        31.4
+   minimum Quantity                  -74215 YES          1 | 16                34       1937        46.0 | 8                           545         7.1
+   maximum Quantity                   74215 YES          1 | 17                18       1616        70.9 | 13                         1639        36.6
+   negative Quantity (-1 or min)         -1 YES        859 | 6                 33       4004         6.1 | 4                           167         3.5
+   middle element of sorted array         3 YES       7161 | 1                 33       2723         0.6 | 3                           165         2.6
+   absent, inside range (0)               0 NO           0 | 16                 0       1050        53.8 | 4                            95        17.8
+   absent, above max                  74216 NO           0 | 17                 0       1115        35.3 | 13                          720        16.7
+   absent, below min                 -74216 NO           0 | 16                 0        807        20.9 | 8                           456         9.3
+   Theory: Binary Search O(log n) on the sorted array (n=100,001); BST search O(h), h = tree height (O(log k) balanced, O(k) degenerate, k = distinct keys).
+
+======================================================================================================================

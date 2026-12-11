@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Performance Analyzer</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="side">
+  <a class="brand" href="#overview"><img src="assets/icon.svg" alt="" width="30" height="30"><span>DSA Performance Analyzer</span></a>
+  <nav aria-label="Main">
+    <a href="#overview">Dashboard</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#sorting">Sorting</a>
+    <a href="#performance">Performance</a>
+    <a href="#search">Searching</a>
+    <a href="#reports">Reports</a>
+    <a href="#learn">Algorithm guide</a>
+  </nav>
+  <p class="server" id="server">Connecting…</p>
+</aside>
+
+<main>
+  <div id="jobbar" class="jobbar" hidden>
+    <div><strong id="jobTitle"></strong><span id="jobDetail"></span></div>
+    <progress id="jobProgress" max="1"></progress>
+    <button id="cancel" class="btn ghost">Cancel</button>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <section id="overview">
+    <header>
+      <h1>DSA Performance Analyzer</h1>
+      <p>Compare six sorting algorithms and two search methods on a real retail dataset, measured by Java code running on this computer.</p>
+    </header>
+    <div class="panel race">
+      <div class="head"><h2>Sort time on one shared scale</h2><button class="btn run" data-run="all">Run all six</button></div>
+      <div id="race"></div>
+      <p class="note">Logarithmic scale: each step to the right is 10 times slower.</p>
+    </div>
+    <dl class="facts" id="facts"></dl>
+  </section>
+
+  <section id="dataset">
+    <header><h1>Dataset</h1><p>The original file is never modified. Uploads are validated and kept as separate copies.</p></header>
+    <div class="panel">
+      <div class="head">
+        <h2 id="dsName">Loading…</h2>
+        <div class="actions">
+          <label class="btn" tabindex="0" id="uploadLabel">Upload CSV<input type="file" id="upload" accept=".csv" hidden></label>
+          <button class="btn ghost" id="reset" hidden>Use the original dataset</button>
+        </div>
+      </div>
+      <p id="dsStatus" class="status"></p>
+      <dl class="facts" id="dsFacts"></dl>
+    </div>
+    <div class="panel"><h2>First 15 records</h2><div class="scroll" id="preview"></div></div>
+  </section>
+
+  <section id="sorting">
+    <header><h1>Sorting algorithms</h1><p>Each run sorts a fresh copy of the dataset by Quantity, verifies the result and writes a CSV. Bubble, Selection and Insertion Sort can take from seconds to minutes.</p></header>
+    <button class="btn run" data-run="all">Run all six</button>
+    <div class="cards" id="algos"></div>
+  </section>
+
+  <section id="performance">
+    <header><h1>Performance comparison</h1><p>Measured results only. Reading and writing files is not included in sort time.</p></header>
+    <div id="perfEmpty" class="panel empty">No measurements yet. <button class="btn run" data-run="all">Run all six</button></div>
+    <div id="perfBody">
+      <div class="pair" id="extremes"></div>
+      <div class="panel">
+        <div class="head"><h2>All algorithms</h2>
+          <label class="inline">Scale <select id="scale"><option value="log">Logarithmic</option><option value="linear">Linear</option></select></label></div>
+        <p class="note" id="scaleNote"></p>
+        <div class="chart" id="chartAll"></div>
+      </div>
+      <div class="pair">
+        <div class="panel"><h2>O(n log n) group, milliseconds</h2><div class="chart" id="chartFast"></div></div>
+        <div class="panel"><h2>O(n²) group, seconds</h2><div class="chart" id="chartSlow"></div></div>
+      </div>
+      <p class="note">These two charts use linear axes from zero. Their units differ, so compare bars within a chart, not across charts.</p>
+      <div class="panel"><h2>Execution times and complexity</h2><div class="scroll" id="perfTable"></div></div>
+      <div class="panel"><h2>Growth as input size increases</h2><p class="note" id="growthNote"></p><div class="chart" id="chartGrowth"></div><div class="scroll" id="growthTable"></div></div>
+      <div class="panel"><h2>Observations</h2><ul id="observations"></ul></div>
+    </div>
+  </section>
+
+  <section id="search">
+    <header><h1>Searching</h1><p>Search the active dataset for an exact Quantity value. Searches pause while a benchmark is running.</p></header>
+    <div class="pair">
+      <div class="panel">
+        <h2>Binary Search</h2>
+        <p class="note">Halves a sorted array until it finds the value.</p>
+        <form data-search="binary"><input name="key" inputmode="numeric" placeholder="Quantity, e.g. 6" aria-label="Quantity for Binary Search"><button class="btn">Search</button></form>
+        <div id="res-binary" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <h2>Binary Search Tree</h2>
+        <p class="note">Walks a tree with one node per distinct Quantity.</p>
+        <form data-search="bst"><input name="key" inputmode="numeric" placeholder="Quantity, e.g. -1" aria-label="Quantity for BST search"><button class="btn">Search</button></form>
+        <div id="res-bst" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>Sorted dataset used by Binary Search</h2>
+        <div class="actions"><button class="btn ghost" id="sortedPrev">Previous</button><button class="btn ghost" id="sortedNext">Next</button></div></div>
+      <p class="note" id="sortedNote"></p><div class="scroll" id="sortedTable"></div>
+    </div>
+  </section>
+
+  <section id="reports">
+    <header><h1>Results and reports</h1><p>Files generated by the Java backend for the active dataset.</p></header>
+    <div class="panel"><h2>Latest run</h2><dl class="facts" id="runInfo"></dl></div>
+    <div class="panel"><h2>Benchmark results</h2><div class="scroll" id="resultsTable"></div></div>
+    <div class="panel"><div class="head"><h2>Downloads</h2><a class="btn" id="zip" href="/api/download/sorted_all.zip">Download sorted CSVs as ZIP</a></div><div class="scroll" id="files"></div></div>
+    <div class="panel"><h2>Report preview</h2><pre id="report"></pre></div>
+  </section>
+
+  <section id="learn">
+    <header><h1>Algorithm guide</h1><p>A stable sort keeps records with equal keys in their original order. An unstable sort may reorder them. Here n is the number of records.</p></header>
+    <div class="panel"><div class="scroll" id="learnTable"></div></div>
+    <div class="cards" id="learnCards"></div>
+  </section>
+</main>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
